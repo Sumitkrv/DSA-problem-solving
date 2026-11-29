@@ -9,7 +9,7 @@ public:
         
         int ans=0;
         int i=1;
-        while(i<=maxi){
+        while(i<=min(maxi, n)){
             int cnt=0;
             for(int j=0; j<n; j++){
                 if(citations[j]>=i){
