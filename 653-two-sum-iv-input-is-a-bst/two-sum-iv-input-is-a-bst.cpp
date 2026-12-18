@@ -11,28 +11,52 @@
  */
 class Solution {
 public:
-    void sortedOrder(TreeNode* root, vector<int> &temp){
-        if(root==NULL) return;
-        sortedOrder(root->left, temp);
-        temp.push_back(root->val);
-        sortedOrder(root->right, temp);
+    stack<TreeNode*> asc;
+    stack<TreeNode*> desc;
+    int getsmall(){
+        TreeNode* small=asc.top();
+        asc.pop();
+        TreeNode* rightchild=small->right;
+        while(rightchild){
+            asc.push(rightchild);
+            rightchild=rightchild->left;
+        }
+        return small->val;
+    }
+    int getbig(){
+        TreeNode* big=desc.top();
+        desc.pop();
+        TreeNode* leftchild=big->left;
+        while(leftchild){
+            desc.push(leftchild);
+            leftchild=leftchild->right;
+        }
+        return big->val;
     }
     bool findTarget(TreeNode* root, int k) {
-        vector<int> temp;
-        sortedOrder(root, temp);
-        int i=0, j=temp.size()-1;
-        while(i<j){
-            if(temp[i]+temp[j]==k){
+        TreeNode* t=root;
+
+        while(t){
+            asc.push(t);
+            t=t->left;
+        }
+        t=root;
+        while(t){
+            desc.push(t);
+            t=t->right;
+        }
+        int s=getsmall(), e=getbig();
+        while(s<e){
+            if(s+e==k){
                 return true;
             }
-            else if(temp[i]+temp[j]<k){
-                i++;
+            else if(s+e<k){
+                s=getsmall();
             }
             else{
-                j--;
+                e=getbig();
             }
         }
         return false;
-
     }
 };
