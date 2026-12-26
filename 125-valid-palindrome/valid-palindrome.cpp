@@ -1,15 +1,17 @@
 class Solution {
 public:
-    bool check(string &s, int i, int j){
+    bool isPalindrome(string s) {
+        int n=s.size();
+        int i=0, j=n-1;
         if(s.size()==1) return true;
         while(i<j){
-            while(i<j && !isalnum(s[i])){
+            if(!isalnum(s[i])){
                 i++;
             }
-            while(i<j && !isalnum(s[j])){
+            else if(!isalnum(s[j])){
                 j--;
             }
-            if(tolower(s[i])==tolower(s[j])){
+            else if(tolower(s[i])==tolower(s[j])){
                 i++, j--;
             }
             else{
@@ -17,9 +19,5 @@ public:
             }
         }
         return true;
-    }
-    bool isPalindrome(string s) {
-        int n=s.size();
-        return check(s, 0, n-1);
     }
 };
